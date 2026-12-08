@@ -1,0 +1,29 @@
+<Window x:Class="ContactsApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Список контактів" Height="320" Width="400">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBox x:Name="SearchTextBox"
+                 Grid.Row="0"
+                 Margin="0,0,0,10"
+                 Padding="6"
+                 TextChanged="SearchTextBox_TextChanged" />
+
+        <ListBox x:Name="ContactsListBox"
+                 Grid.Row="1"
+                 Margin="0,0,0,10"
+                 DisplayMemberPath="Name"
+                 SelectionChanged="ContactsListBox_SelectionChanged" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <TextBlock Text="Номер телефону: " FontWeight="Bold" />
+            <Label x:Name="SelectedPhoneLabel" Padding="0" Content="—" />
+        </StackPanel>
+    </Grid>
+</Window>
